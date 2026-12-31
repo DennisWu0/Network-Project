@@ -46,7 +46,9 @@ _Diagram to be added._
 
 <!-- TODO: Mermaid diagram with port numbers -->
 
-_Diagram to be added._
+
+<img width="1896" height="957" alt="image" src="https://github.com/user-attachments/assets/9e65fe92-3977-4728-a99a-9fe270b8af14" />
+
 
 ## Devices and addressing
 
