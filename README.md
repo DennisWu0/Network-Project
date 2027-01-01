@@ -1,20 +1,42 @@
+<p align="center">
+    <img width="1672" height="941" alt="企業網路基礎架構 VPN 前後對比" src="https://github.com/user-attachments/assets/723ff502-1f64-4d87-80f0-2fe12b7124e6" />
+</p>
+
 # Enterprise Network Infrastructure Lab
 
-A two-part lab covering an enterprise network from the equipment room to remote sites. **Project One** (Cisco Packet Tracer 8.2.2) builds a three-tier LAN with a firewall, DMZ and eBGP edge. **Project Two** (GNS3) connects two sites, XinZhu and GaoXiong, with an IKEv2 site-to-site IPsec VPN between FortiGate firewalls. A certificate-based (PKI) upgrade is **planned, not yet implemented**.
+This two-part lab builds a network for a small or medium-sized enterprise (SME) designed for around 150 to 300 employees. A three-tier network spanning three buildings, with Layer 3 switches at the core and distribution layers. A firewall separates the internal network from a DMZ that hosts DNS, DHCP, web, and mail servers, while eBGP handles routing at the external network. Redundant links help keep traffic moving, and the layered design leaves room to easily scale.
 
-`VLAN/VTP` · `Rapid PVST+` · `EtherChannel` · `HSRP` · `OSPF` · `eBGP` · `Cisco ASA` · `FortiGate` · `IPsec`
+- Project 1: Enterprise LAN ( Cisco Packet Tracer 8.2.2 ): A three-tier office network with a firewall, a DMZ, and an eBGP edge. Redundant links help keep traffic moving, and the layered design leaves room to grow.
+- Project 2: Site-to-Site VPN ( GNS3 + FortiGate ): FortiGate firewalls connect the XinZhu and GaoXiong sites over an encrypted IKEv2 IPsec VPN, including a CA server instead of using PSK.
+
+`VLAN/VTP` · `Rapid PVST+` · `EtherChannel` · `HSRP` · `OSPF` · `eBGP` · `Cisco` · `FortiGate` · `IPsec`
 
 **Contents:** [Highlights](#key-highlights) · [Topology](#topology) · [Addressing](#devices-and-addressing) · [Structure](#repository-structure) · [Setup](#setup) · [How it works](#how-it-works) · [Verification](#verification) · [Troubleshooting](#troubleshooting) · [Limitations](#limitations-and-future-work)
 
----
 
 ## Key highlights
 
-- **Layered build method.** The network is planned and built bottom-up along the OSI model, starting in the equipment room and repeating for each building.
-- **Segmented LAN.** Separate VLANs for management, users, Building C, servers and voice, plus an unused blackhole VLAN.
-- **Redundancy by design.** Rapid PVST+ root placement, EtherChannel, HSRP gateways and floating static routes on the firewall.
-- **Controlled perimeter.** DMZ web server published through ASA NAT, with inbound access limited to HTTP and HTTPS.
-- **Site-to-site VPN.** IKEv2 with pre-shared key, DH group 14 and Perfect Forward Secrecy.
+1. Scalability and Stability
+*The scalable network (Three-Tier Architecture) is designed to keep running when a link or a core device fails.*
+
+- **Built in layers:** Planned from the server room upward, following the OSI model, then repeated for each building from A to C.
+- **Organized traffic:** Separate VLANs for management, users, Building C, servers, and voice, plus an unused "blackhole" VLAN. Uses VTP, 802.1Q trunks, and SVIs for inter-VLAN routing.
+- **Backup paths:** HSRP provides a standby gateway, LACP EtherChannel combines links, and Rapid PVST+ prevents loops. A floating static route on the firewall takes over if the primary route is withdrawn.
+
+2. Security and Site-to-Site Connectivity
+*Public services are published in DMZ field, which is kept apart from the office network, and traffic between sites is encrypted by using a site-to-site VPN.*
+
+- **Protected entry point:** The DMZ web server is published through Firewall (Fortigate) NAT, allowing only HTTP and HTTPS from outside.
+- **WAN Simulation:** Cisco routers, BGP, and FortiGate firewalls simulate the link between locations.
+- **Encrypted tunnel:** IKEv2 IPsec VPN with a pre-shared key, DH Group 14, and Perfect Forward Secrecy.
+
+3. Planned: Stronger VPN Authentication with PKI
+*Next, each firewall will prove its identity with a CA instead of a PSK.*
+
+- **Private CA:** Set up a certificate authority using OpenSSL.
+- **Certificate requests:** Generate a private key and certificate signing request (CSR) on each FortiGate.
+- **Verified identity:** Have the CA issue X.509 certificates so the firewalls can trust and verify each other.
+- **Upgrade:** Replace the current pre-shared key (PSK) with certificate-based authentication.
 
 ### Build method
 
@@ -38,13 +60,12 @@ A two-part lab covering an enterprise network from the equipment room to remote 
 
 ### Project One: Enterprise LAN (Packet Tracer)
 
-<!-- TODO: Mermaid diagram with port numbers -->
+<img width="1307" height="633" alt="image" src="https://github.com/user-attachments/assets/697e29cb-d8f3-4ea4-b1ce-a4a71e3bacf5" />
 
-_Diagram to be added._
+
 
 ### Project Two: Site-to-site VPN (GNS3)
 
-<!-- TODO: Mermaid diagram with port numbers -->
 
 
 <img width="1896" height="957" alt="image" src="https://github.com/user-attachments/assets/9e65fe92-3977-4728-a99a-9fe270b8af14" />
